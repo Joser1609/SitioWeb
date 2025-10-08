@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Enlaces Cortos – Más que enlaces cortos</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Header -->
+  <header class="container header">
+    <div class="brand">Enlaces Cortos</div>
+    <nav class="nav">
+      <a href="#features">Características</a>
+      <a href="#estadisticas">Estadísticas</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="container hero">
+    <div class="hero__text">
+      <h1>Más que solo enlaces cortos</h1>
+      <p>Optimiza tus enlaces para incrementar el reconocimiento de marca y medir resultados.</p>
+      <a class="btn btn--primary" href="#shortener">Comenzar</a>
+    </div>
+    <div class="hero__art">
+      <!-- Ilustración simple -->
+      <div class="illustration">
+        <div class="desk"></div>
+        <div class="person"></div>
+        <div class="monitor"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Shortener -->
+  <section id="shortener" class="shortener">
+    <div class="container shortener__card">
+      <form id="formShorten" autocomplete="off" novalidate>
+        <input
+          id="urlInput"
+          class="input"
+          name="url"
+          type="url"
+          placeholder="Pegue una URL larga aquí (https://...)"
+          required
+        />
+        <button id="btnShorten" class="btn btn--accent" type="submit">Acortar</button>
+      </form>
+      <p id="formError" class="error" role="alert" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <!-- Results -->
+  <section class="container results">
+    <div class="results__header">
+      <h2>Enlaces acortados</h2>
+      <div class="results__actions">
+        <button id="btnClearAll" class="btn btn--ghost" title="Borrar todo">Borrar todo</button>
+      </div>
+    </div>
+    <ul id="listLinks" class="list"></ul>
+  </section>
+
+  <!-- Stats -->
+  <section id="estadisticas" class="container stats">
+    <h2>Estadísticas avanzadas</h2>
+    <p class="stats__lead">
+      Rastrea el rendimiento de tus enlaces con nuestro dashboard avanzado.
+    </p>
+    <div class="cards">
+      <article class="card">
+        <div class="card__icon">🏷️</div>
+        <h3>Reconocimiento de marca</h3>
+        <p>Mejora el reconocimiento de tu marca con enlaces personalizados y consistentes.</p>
+      </article>
+      <article class="card">
+        <div class="card__icon">📈</div>
+        <h3>Registros detallados</h3>
+        <p>Obtén métricas clave de clics para tomar decisiones informadas.</p>
+      </article>
+      <article class="card">
+        <div class="card__icon">🧩</div>
+        <h3>Totalmente personalizable</h3>
+        <p>Adapta los enlaces a tus campañas con parámetros y etiquetas.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta">
+    <div class="container cta__inner">
+      <h2>Impulsa tus enlaces hoy</h2>
+      <a class="btn btn--primary" href="#shortener">Empezar ahora</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="contacto" class="footer">
+    <div class="container footer__grid">
+      <div class="brand brand--footer">Enlaces Cortos</div>
+      <div class="footer__col">
+        <h4>Recursos</h4>
+        <ul>
+          <li><a href="https://cleanuri.com/docs" target="_blank" rel="noreferrer">API CleanURI</a></li>
+          <li><a href="https://developer.mozilla.org/" target="_blank" rel="noreferrer">MDN Web Docs</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4>Proyecto</h4>
+        <ul>
+          <li><a href="#estadisticas">Estadísticas</a></li>
+          <li><a href="#shortener">Acortar</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#">Términos</a></li>
+          <li><a href="#">Privacidad</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer__copy">Hecho con ❤ para el desafío de landing.</p>
+  </footer>
+
+  <template id="tplItem">
+    <li class="item">
+      <div class="item__left">
+        <a class="item__original" target="_blank" rel="noreferrer"></a>
+        <span class="item__date"></span>
+      </div>
+      <div class="item__right">
+        <a class="item__short" target="_blank" rel="noreferrer"></a>
+        <button class="btn btn--copy">Copiar</button>
+        <button class="btn btn--ghost btn--delete" title="Eliminar">🗑️</button>
+      </div>
+    </li>
+  </template>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
